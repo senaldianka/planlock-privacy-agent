@@ -74,7 +74,14 @@ Write an entry every time something breaks. This becomes the "rule that broke" s
 - Fix: removed "*", leaving only the gateway entry.
 - Before: built-in shell and file tools reachable by configuration
 - After: only the gateway tool allowed
+- 
+## Test-only hook (disclosed)
 
+- **Post-removal check:** after deleting the probe code and redeploying, a normal export through
+  the agent (AgentCore Playground, fresh session, cust_001) still succeeded: tool call returned
+  Success and the profile and transcripts came back, with other people's names shown as [third party].
+  A probe request to the Lambda now returns "refused" because the code no longer exists.
+  
 ### Entry 6: probe hook for the no-LLM replay
 - Date: 2026-11-30
 - What it is: a test-only branch in the tool Lambda that mints a one-customer session
