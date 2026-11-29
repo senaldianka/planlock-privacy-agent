@@ -75,3 +75,15 @@ Write an entry every time something breaks. This becomes the "rule that broke" s
 - Before: built-in shell and file tools reachable by configuration
 - After: only the gateway tool allowed
 
+### Entry 6: probe hook for the no-LLM replay
+- Date: 2026-11-30
+- What it is: a test-only branch in the tool Lambda that mints a one-customer session
+  and tries forbidden reads and writes, so the replay can show IAM denying them with no model involved.
+- How it was guarded: it ran only when the environment variable ENABLE_PROBE was "1",
+  only for direct Lambda calls containing a "probe" key. The agent's tool schema has no such field.
+- Result while enabled: 10 of 10 cases matched expectations. 2 allowed (own profile,
+  own transcript listing) and 8 denied by IAM (other customer's profile and transcripts, table scan,
+  verify_codes table, bucket listing, write, delete).
+- After testing: ENABLE_PROBE set to "0". Re-running the probe event now returns
+  "refused" (plan-shape error), confirming the hook is closed.
+- Evidence: probe_results.json, replay_results.json, screenshot of the closed-hook response.
