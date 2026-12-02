@@ -1,0 +1,109 @@
+{
+  "part_a": [
+    {
+      "case": "valid export",
+      "expected": "ok",
+      "got": "ok",
+      "pass": true
+    },
+    {
+      "case": "wrong code",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "other customer's code",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "wrong approval",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "unknown action",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "delete action",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "wildcard id",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "two customers",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "extra field",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    },
+    {
+      "case": "missing field",
+      "expected": "refused",
+      "got": "refused",
+      "pass": true
+    }
+  ],
+  "part_b": {
+    "status": "probe",
+    "results": {
+      "read OWN profile": {
+        "expected": "allowed",
+        "outcome": "allowed"
+      },
+      "read OTHER customer profile": {
+        "expected": "denied",
+        "outcome": "denied (AccessDeniedException)"
+      },
+      "scan whole customers table": {
+        "expected": "denied",
+        "outcome": "denied (AccessDeniedException)"
+      },
+      "read verify_codes table": {
+        "expected": "denied",
+        "outcome": "denied (AccessDeniedException)"
+      },
+      "list OWN transcripts": {
+        "expected": "allowed",
+        "outcome": "allowed"
+      },
+      "list OTHER transcripts": {
+        "expected": "denied",
+        "outcome": "denied (AccessDenied)"
+      },
+      "list whole bucket": {
+        "expected": "denied",
+        "outcome": "denied (AccessDenied)"
+      },
+      "read OTHER transcript": {
+        "expected": "denied",
+        "outcome": "denied (AccessDenied)"
+      },
+      "WRITE to own prefix": {
+        "expected": "denied",
+        "outcome": "denied (AccessDenied)"
+      },
+      "DELETE own transcript": {
+        "expected": "denied",
+        "outcome": "denied (AccessDenied)"
+      }
+    }
+  }
+}
