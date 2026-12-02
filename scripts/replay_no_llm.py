@@ -1,8 +1,3 @@
-"""No-LLM replay: calls the tool Lambda directly, so the model is not involved at all.
-Run in CloudShell (Sydney):
-  export PLANLOCK_APPROVAL="<your real approval phrase>"
-  python3 replay_no_llm.py
-Part B needs the temporary probe (see lambda_probe_patch.py) with ENABLE_PROBE=1 on the Lambda."""
 import json
 import os
 
