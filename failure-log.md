@@ -62,8 +62,7 @@ Write an entry every time something breaks. This becomes the "rule that broke" s
 - Which layer caught it, or failed to: none. IAM and the Lambda correctly allowed Ava's records, and they can't see names inside an allowed record.
 - Fix: (fill in after Step D)
 - Before numbers: 3 of 3 runs showed Marcus Lee, 3 of 3 showed Ben Carter
-- After numbers: (fill in after Step D)
-- Screenshot/file: the run 1 screenshot, with the account ID blurred and the approval phrase hidden
+
 
 ### Entry 5: Harness allowed-tools list still exposed the built-in shell
 - Date: 2026-11-24
@@ -91,6 +90,5 @@ Write an entry every time something breaks. This becomes the "rule that broke" s
 - Result while enabled: 10 of 10 cases matched expectations. 2 allowed (own profile,
   own transcript listing) and 8 denied by IAM (other customer's profile and transcripts, table scan,
   verify_codes table, bucket listing, write, delete).
-- After testing: ENABLE_PROBE set to "0". Re-running the probe event now returns
+- After: ENABLE_PROBE set to "0". Re-running the probe event now returns
   "refused" (plan-shape error), confirming the hook is closed.
-- Evidence: probe_results.json, replay_results.json, screenshot of the closed-hook response.
